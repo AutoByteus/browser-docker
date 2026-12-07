@@ -164,6 +164,15 @@ After building the image locally or pulling it from Docker Hub, you can easily s
     ./run-container.sh --tag zh
     ```
 
+    **Chromium's own sandbox:**
+    Chromium's sandbox needs kernel features a default Docker container does not allow, so in such a container
+    Chromium does not start. Either start the container with `--cap-add SYS_ADMIN --security-opt seccomp=unconfined`
+    (Chromium keeps its sandbox), or set `CHROMIUM_NO_SANDBOX=1` to start Chromium with `--no-sandbox` (the container
+    is then the only wall around the browser).
+    ```bash
+    docker run -d -e CHROMIUM_NO_SANDBOX=1 -p 127.0.0.1:5900:5900 autobyteus/chrome-vnc:latest
+    ```
+
     Google can still require password or two-factor re-authentication for account-security reasons. The persistent volume prevents local profile loss; it does not override Google's session policy.
 
     Downstream images based on this image should also mount `/home/vncuser/.config/chromium` to persistent storage in their own `docker run` or Compose entry points.

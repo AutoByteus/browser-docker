@@ -8,7 +8,10 @@ chrome_args=(
   --remote-debugging-port=9222
 )
 
-if [[ "${AUTOBYTEUS_NODE_PROFILE:-}" == "mobile-safe" ]]; then
+# CHROMIUM_NO_SANDBOX=1 starts Chromium without its own sandbox: that sandbox needs
+# kernel features a default Docker container does not allow (a container started
+# with SYS_ADMIN and seccomp=unconfined keeps it, so leave the switch unset there).
+if [[ "${CHROMIUM_NO_SANDBOX:-}" == "1" ]]; then
   chrome_args=(--no-sandbox "${chrome_args[@]}")
 fi
 

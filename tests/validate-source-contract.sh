@@ -32,7 +32,7 @@ assert_not_contains() {
 first_from="$(awk 'toupper($1) == "FROM" { print $2; exit }' Dockerfile)"
 [[ "$first_from" == "ubuntu:24.04" ]] || fail "first effective Dockerfile base is '$first_from', expected ubuntu:24.04"
 
-[[ "$(tr -d '\r\n' < VERSION)" == "1.4.2" ]] || fail "VERSION must be 1.4.2"
+[[ "$(tr -d '\r\n' < VERSION)" == "1.5.0" ]] || fail "VERSION must be 1.5.0"
 
 assert_not_contains 'ubuntu:22\.04|Ubuntu 22\.04|python3\.11' \
   Dockerfile base.conf entrypoint.sh README.md build-multi-arch.sh
@@ -92,6 +92,12 @@ assert_not_contains 'chmod \+x .*chromium\.d|chown vncuser.*chromium\.d' Dockerf
 assert_not_contains '--password-store' \
   Dockerfile start-chrome.sh base.conf entrypoint.sh supervisord.conf start-vnc.sh
 assert_contains '^exec /usr/bin/chromium ' start-chrome.sh
+# Chromium's own sandbox is turned off only by the clearly named switch.
+assert_literal_line 'if [[ "${CHROMIUM_NO_SANDBOX:-}" == "1" ]]; then' start-chrome.sh
+assert_not_contains 'AUTOBYTEUS_NODE_PROFILE|mobile-safe' \
+  Dockerfile start-chrome.sh base.conf entrypoint.sh supervisord.conf start-vnc.sh run-container.sh \
+  docker-compose.yml docker-compose.chrome-vnc.yml README.md
+assert_contains 'CHROMIUM_NO_SANDBOX=1' README.md
 
 # The X socket directory is root:root 1777: root sets it at build and at every
 # start, and the vncuser launcher changes its mode only when it owns it.

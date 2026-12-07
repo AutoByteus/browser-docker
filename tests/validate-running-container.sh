@@ -45,7 +45,14 @@ for program in dbus tigervnc xfce fcitx copyq chrome socat websockify; do
   }
 done
 
-docker exec -i -e EXPECTED_VARIANT="$variant" -e EXPECTED_UID="$expected_uid" "$container" /bin/bash -s <<'CONTAINER_CHECKS'
+# The container was started with CHROMIUM_NO_SANDBOX=1 or without it; Chromium's flags must follow.
+expected_no_sandbox=false
+if docker inspect -f '{{range .Config.Env}}{{println .}}{{end}}' "$container" | grep -qx 'CHROMIUM_NO_SANDBOX=1'; then
+  expected_no_sandbox=true
+fi
+
+docker exec -i -e EXPECTED_VARIANT="$variant" -e EXPECTED_UID="$expected_uid" -e EXPECTED_NO_SANDBOX="$expected_no_sandbox" \
+  "$container" /bin/bash -s <<'CONTAINER_CHECKS'
 set -euo pipefail
 
 fail() {
@@ -102,6 +109,14 @@ done < <(pgrep -u vncuser -f '/usr/lib/chromium/chromium ')
 [[ -n "$chromium_main_pid" ]] || fail "Chromium main browser process missing"
 [[ " $chromium_main_cmdline " == *" --password-store=basic "* ]] ||
   fail "Chromium main process $chromium_main_pid does not carry --password-store=basic: $chromium_main_cmdline"
+# CHROMIUM_NO_SANDBOX=1 (the container's environment) is the only way --no-sandbox is added.
+if [[ "$EXPECTED_NO_SANDBOX" == "true" ]]; then
+  [[ " $chromium_main_cmdline " == *" --no-sandbox "* ]] ||
+    fail "CHROMIUM_NO_SANDBOX=1 is set but Chromium main process $chromium_main_pid lacks --no-sandbox: $chromium_main_cmdline"
+else
+  [[ " $chromium_main_cmdline " != *" --no-sandbox "* ]] ||
+    fail "CHROMIUM_NO_SANDBOX is not set but Chromium main process $chromium_main_pid carries --no-sandbox: $chromium_main_cmdline"
+fi
 pgrep -u vncuser -f 'socat TCP-LISTEN:9223' >/dev/null || fail "socat debugging proxy missing"
 pgrep -u vncuser -f 'websockify.*6080 localhost:5900' >/dev/null || fail "websockify process missing"
 [[ "$(readlink -f /usr/local/bin/websockify)" == "/opt/browser-tools/bin/websockify" ]] || fail "runtime websockify provider is not /opt/browser-tools"
