@@ -10,5 +10,5 @@
 - After publishing: `evidence/delivery/D-03-postpublish-summary.txt` (all pass), `D-04-published-index-inspect.txt`:
   rolling tags match their versions; one amd64 and one arm64 runtime manifest each.
 - Digests and rollback baselines: `release-notes.md`.
-- Guide: `RELEASE.md`. Deviation: the pre-publish builds used the build cache (the published images are `--no-cache`
-  builds and were checked again). Proposed guide fix: None.
+- Guide: `RELEASE.md`. Deviations: None. The arm64 pre-publish builds came from the build cache; the published images
+  are `--no-cache` builds and were checked again. Proposed guide fix: None.
