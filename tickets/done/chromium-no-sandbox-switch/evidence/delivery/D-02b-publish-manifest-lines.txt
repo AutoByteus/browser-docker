@@ -1,0 +1,8 @@
+Image will be tagged as: autobyteus/chrome-vnc:1.5.0 and autobyteus/chrome-vnc:latest
+#57 pushing manifest for docker.io/autobyteus/chrome-vnc:1.5.0@sha256:665ba198007c7d93d33e2ba61918413f7abf10a611bfcb78aef0a96b7ee66247 4.7s done
+#57 pushing manifest for docker.io/autobyteus/chrome-vnc:latest@sha256:665ba198007c7d93d33e2ba61918413f7abf10a611bfcb78aef0a96b7ee66247 2.4s done
+Build completed successfully!
+Image will be tagged as: autobyteus/chrome-vnc:1.5.0-zh and autobyteus/chrome-vnc:zh
+#57 pushing manifest for docker.io/autobyteus/chrome-vnc:1.5.0-zh@sha256:4cc0144fb34687a3ac4760f037886628efbdc75114a1f45bf2246dcb2233f39f 5.5s done
+#57 pushing manifest for docker.io/autobyteus/chrome-vnc:zh@sha256:4cc0144fb34687a3ac4760f037886628efbdc75114a1f45bf2246dcb2233f39f 2.7s done
+Build completed successfully!

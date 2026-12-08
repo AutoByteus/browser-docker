@@ -1,0 +1,52 @@
+Name:      docker.io/autobyteus/chrome-vnc:1.5.0
+MediaType: application/vnd.oci.image.index.v1+json
+Digest:    sha256:665ba198007c7d93d33e2ba61918413f7abf10a611bfcb78aef0a96b7ee66247
+           
+Manifests: 
+  Name:        docker.io/autobyteus/chrome-vnc:1.5.0@sha256:06d9bb0a69be1d7a6bbdc0b74c04d4909ec5c19c1324cd0849b56613e8cfee60
+  MediaType:   application/vnd.oci.image.manifest.v1+json
+  Platform:    linux/amd64
+               
+  Name:        docker.io/autobyteus/chrome-vnc:1.5.0@sha256:2151a6e78ea88bc55c95d04f83f969eba2e02a64c8fce7eb9c65b656ef86c58e
+  MediaType:   application/vnd.oci.image.manifest.v1+json
+  Platform:    linux/arm64
+               
+  Name:        docker.io/autobyteus/chrome-vnc:1.5.0@sha256:00597a5d6383ee4e301d1e94a0fa18274957e48c88dc697a9db877f634af288b
+  MediaType:   application/vnd.oci.image.manifest.v1+json
+  Platform:    unknown/unknown
+  Annotations: 
+    vnd.docker.reference.digest: sha256:06d9bb0a69be1d7a6bbdc0b74c04d4909ec5c19c1324cd0849b56613e8cfee60
+    vnd.docker.reference.type:   attestation-manifest
+               
+  Name:        docker.io/autobyteus/chrome-vnc:1.5.0@sha256:3b670fe54c06aa5e8195384706736257a25ad34ff37f58da85e990777d0c2839
+  MediaType:   application/vnd.oci.image.manifest.v1+json
+  Platform:    unknown/unknown
+  Annotations: 
+    vnd.docker.reference.type:   attestation-manifest
+    vnd.docker.reference.digest: sha256:2151a6e78ea88bc55c95d04f83f969eba2e02a64c8fce7eb9c65b656ef86c58e
+Name:      docker.io/autobyteus/chrome-vnc:1.5.0-zh
+MediaType: application/vnd.oci.image.index.v1+json
+Digest:    sha256:4cc0144fb34687a3ac4760f037886628efbdc75114a1f45bf2246dcb2233f39f
+           
+Manifests: 
+  Name:        docker.io/autobyteus/chrome-vnc:1.5.0-zh@sha256:acda33f66f0356179ee66aa4fab13c0883332648dadb674e90d5330fa8bb9b55
+  MediaType:   application/vnd.oci.image.manifest.v1+json
+  Platform:    linux/amd64
+               
+  Name:        docker.io/autobyteus/chrome-vnc:1.5.0-zh@sha256:10c3aa0beb6a5c3d0b55cf964a278e10bf73af44a6205d433a5050b33c22cdbf
+  MediaType:   application/vnd.oci.image.manifest.v1+json
+  Platform:    linux/arm64
+               
+  Name:        docker.io/autobyteus/chrome-vnc:1.5.0-zh@sha256:723105041ed80b3b0a14ec63ef91d903f0b0bdabb264908572f282851b083b8b
+  MediaType:   application/vnd.oci.image.manifest.v1+json
+  Platform:    unknown/unknown
+  Annotations: 
+    vnd.docker.reference.digest: sha256:acda33f66f0356179ee66aa4fab13c0883332648dadb674e90d5330fa8bb9b55
+    vnd.docker.reference.type:   attestation-manifest
+               
+  Name:        docker.io/autobyteus/chrome-vnc:1.5.0-zh@sha256:b3798ce895880b79f028d2776696d4b9c30faa3792f0a0a3732725dbd3e53ef0
+  MediaType:   application/vnd.oci.image.manifest.v1+json
+  Platform:    unknown/unknown
+  Annotations: 
+    vnd.docker.reference.digest: sha256:10c3aa0beb6a5c3d0b55cf964a278e10bf73af44a6205d433a5050b33c22cdbf
+    vnd.docker.reference.type:   attestation-manifest

@@ -1,0 +1,41 @@
+2026-12-08T06:52:19Z index 1.5.0 sha256:665ba198007c7d93d33e2ba61918413f7abf10a611bfcb78aef0a96b7ee66247
+2026-12-08T06:52:19Z index latest sha256:665ba198007c7d93d33e2ba61918413f7abf10a611bfcb78aef0a96b7ee66247
+2026-12-08T06:52:19Z rolling-matches default exit=0
+2026-12-08T06:52:22Z runtime-manifests default: amd64 arm64 
+2026-12-08T06:52:22Z child default amd64 sha256:06d9bb0a69be1d7a6bbdc0b74c04d4909ec5c19c1324cd0849b56613e8cfee60
+2026-12-08T06:54:22Z pull default amd64 exit=0
+2026-12-08T06:54:31Z validate-image default amd64 exit=0
+2026-12-08T06:54:32Z start default amd64 exit=0
+2026-12-08T06:54:47Z validate-running default amd64 exit=0
+2026-12-08T06:55:35Z validate-restart default amd64 exit=0
+2026-12-08T06:55:35Z start-switch default amd64 exit=0
+2026-12-08T06:55:51Z validate-running-switch default amd64 exit=0
+2026-12-08T06:55:51Z child default arm64 sha256:2151a6e78ea88bc55c95d04f83f969eba2e02a64c8fce7eb9c65b656ef86c58e
+2026-12-08T06:57:46Z pull default arm64 exit=0
+2026-12-08T06:57:49Z validate-image default arm64 exit=0
+2026-12-08T06:57:49Z start default arm64 exit=0
+2026-12-08T06:57:58Z validate-running default arm64 exit=0
+2026-12-08T06:58:28Z validate-restart default arm64 exit=0
+2026-12-08T06:58:29Z start-switch default arm64 exit=0
+2026-12-08T06:58:37Z validate-running-switch default arm64 exit=0
+2026-12-08T06:58:40Z index 1.5.0-zh sha256:4cc0144fb34687a3ac4760f037886628efbdc75114a1f45bf2246dcb2233f39f
+2026-12-08T06:58:40Z index zh sha256:4cc0144fb34687a3ac4760f037886628efbdc75114a1f45bf2246dcb2233f39f
+2026-12-08T06:58:40Z rolling-matches zh exit=0
+2026-12-08T06:58:42Z runtime-manifests zh: amd64 arm64 
+2026-12-08T06:58:42Z child zh amd64 sha256:acda33f66f0356179ee66aa4fab13c0883332648dadb674e90d5330fa8bb9b55
+2026-12-08T07:01:05Z pull zh amd64 exit=0
+2026-12-08T07:01:12Z validate-image zh amd64 exit=0
+2026-12-08T07:01:12Z start zh amd64 exit=0
+2026-12-08T07:01:25Z validate-running zh amd64 exit=0
+2026-12-08T07:02:11Z validate-restart zh amd64 exit=0
+2026-12-08T07:02:12Z start-switch zh amd64 exit=0
+2026-12-08T07:02:26Z validate-running-switch zh amd64 exit=0
+2026-12-08T07:02:26Z child zh arm64 sha256:10c3aa0beb6a5c3d0b55cf964a278e10bf73af44a6205d433a5050b33c22cdbf
+2026-12-08T07:04:47Z pull zh arm64 exit=0
+2026-12-08T07:04:50Z validate-image zh arm64 exit=0
+2026-12-08T07:04:50Z start zh arm64 exit=0
+2026-12-08T07:04:58Z validate-running zh arm64 exit=0
+2026-12-08T07:05:29Z validate-restart zh arm64 exit=0
+2026-12-08T07:05:30Z start-switch zh arm64 exit=0
+2026-12-08T07:05:39Z validate-running-switch zh arm64 exit=0
+2026-12-08T07:05:39Z DONE failures=0
